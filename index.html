@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<!-- Copyright (c) 2026 John Beimfohr. All rights reserved. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build the next feature for practical guidance</title>
+<style>
+  :root { --ink:#1c1915; --muted:#5c564c; --line:#e4ddd2; --paper:#f7f3ec; --card:#fffdf9; --accent:#0f6e56; --write:#b4532a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#e7e1d6; color:var(--ink); font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+  .slide { width:1500px; height:1000px; margin:0 auto; background:var(--paper); padding:36px 44px 28px; display:flex; flex-direction:column; }
+  .kicker { font-family: ui-sans-serif, system-ui, sans-serif; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); font-weight:700; }
+  h1 { font-size:34px; line-height:1.15; margin:8px 0 6px; font-weight:700; max-width:1400px; }
+  .sub { font-family: ui-sans-serif, system-ui, sans-serif; color:var(--muted); font-size:15px; margin:0 0 14px; }
+  .chart-wrap { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px 4px; }
+  svg { width:100%; height:430px; display:block; }
+  .legend { display:flex; flex-wrap:wrap; gap:10px 16px; font-family: ui-sans-serif, system-ui, sans-serif; font-size:12px; padding:0 8px 8px; }
+  .legend span { display:flex; align-items:center; gap:6px; }
+  .sw { width:18px; height:3px; border-radius:2px; display:inline-block; }
+  .grid { display:grid; grid-template-columns: 1.3fr .9fr; gap:16px; margin-top:14px; }
+  .box { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  h2 { font-family: ui-sans-serif, system-ui, sans-serif; font-size:12px; letter-spacing:.08em; text-transform:uppercase; margin:0 0 8px; color:var(--muted); }
+  ul { margin:0; padding-left:18px; font-family: ui-sans-serif, system-ui, sans-serif; font-size:14.5px; line-height:1.4; }
+  li { margin:0 0 6px; }
+  .do { background:#e7f4ee; border-color:#b7d8c8; }
+  .do p { margin:0; font-size:16px; line-height:1.35; }
+  footer { margin-top:auto; font-family: ui-sans-serif, system-ui, sans-serif; font-size:12px; color:var(--muted); line-height:1.4; padding-top:10px; }
+  @media (max-width: 1520px) { .slide { width:100%; height:auto; min-height:100vh; } }
+</style>
+</head>
+<body>
+<article class="slide">
+  <div class="kicker">For a startup product team · which AI feature to build next</div>
+  <h1>Writing’s share of ChatGPT messages fell from 34.1% to 21.4%. Practical guidance is now the largest topic.</h1>
+  <p class="sub">Share of consumer ChatGPT messages by topic, July 2024 to September 2026. Each month’s seven topics add to about 100%.</p>
+  <div class="chart-wrap">
+    <svg id="chart" viewBox="0 0 1400 430" role="img" aria-label="Line chart of seven ChatGPT topics by month"></svg>
+    <div class="legend" id="legend"></div>
+  </div>
+  <div class="grid">
+    <div class="box">
+      <h2>What the chart shows</h2>
+      <ul>
+        <li>Writing was the largest topic in July 2024 at 34.1%. By September 2026 it was 21.4%, a drop of 12.7 points.</li>
+        <li>Practical guidance passed writing in March 2025 (28.4% vs 28.2%) and peaked at 33.1% in April 2026. It was 28.1% in September 2026.</li>
+        <li>Technical help fell from 13.5% to 4.6%. Seeking information rose from 16.7% to 20.2%. Multimedia rose from 2.0% to 8.8%.</li>
+      </ul>
+    </div>
+    <div class="box do">
+      <h2>What to do Monday</h2>
+      <p>Build the next feature as a practical-guidance tool: step-by-step help for everyday tasks. Do not lead the roadmap with another general writing assistant. Writing is still large, but it is no longer the main use in this data.</p>
+    </div>
+  </div>
+  <footer>
+    Caveat: these are shares of a monthly sample of 1 million consumer messages, labeled by classifiers, not counts of users or of enterprise ChatGPT. A move of a point or two can be noise. Shares do not show whether total message volume rose or fell. Work-related messages also fell, from 51.6% in July 2024 to 32.2% in September 2026.<br>
+    Source: OpenAI Signals v3.0 (2026), CC BY 4.0. File used: share_of_messages_by_topic_month.csv from the public Signals download.
+  </footer>
+</article>
+<script>
+const months = ["2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09"];
+const series = {
+  "Practical Guidance":[26.1,26.2,27.8,28.4,28.3,27.7,27.7,28.8,28.4,27.6,29.2,28.6,28.1,28.9,29.6,29.7,30.4,31.7,32.4,32.9,32.8,33.1,31.4,31.8,31.0,29.2,28.1],
+  "Writing":[34.1,34.1,32.5,30.5,30.6,30.1,30.6,28.9,28.2,25.5,26.7,25.7,24.8,25.2,26.1,26.2,26.3,25.6,24.7,23.6,23.7,24.4,23.8,22.5,21.6,20.6,21.4],
+  "Seeking information":[16.7,16.7,16.5,16.4,16.9,17.7,18.1,17.9,17.8,16.3,17.6,18.3,19.0,19.1,18.8,18.5,18.4,18.3,18.5,17.5,18.3,18.3,18.6,19.0,19.5,20.7,20.2],
+  "Technical help":[13.5,12.2,11.9,11.9,11.2,10.1,9.4,9.1,8.3,7.1,6.9,6.2,5.9,5.7,5.9,5.9,5.9,5.3,4.9,4.8,4.5,4.6,4.2,4.1,4.0,4.3,4.6],
+  "Multimedia":[2.0,2.6,3.3,4.4,4.0,3.8,3.9,4.0,5.4,9.4,6.9,7.2,6.8,6.7,6.7,7.2,5.8,4.7,5.5,6.1,6.0,6.3,7.6,7.8,8.1,8.1,8.8],
+  "Self-expression":[4.0,4.5,4.4,4.6,5.1,6.4,6.1,7.0,7.5,9.2,7.9,8.9,10.0,9.1,7.3,7.4,8.0,9.0,8.5,9.7,8.7,7.5,8.4,8.7,9.0,9.6,8.9],
+  "Other/Unknown":[3.5,3.7,3.6,3.8,3.9,4.2,4.3,4.3,4.4,4.9,4.8,5.1,5.4,5.4,5.5,5.1,5.3,5.5,5.5,5.4,5.9,5.9,6.0,6.1,6.8,7.5,8.1]
+};
+const colors = {
+  "Practical Guidance":"#0f6e56",
+  "Writing":"#b4532a",
+  "Seeking information":"#1d4e89",
+  "Technical help":"#6d28d9",
+  "Multimedia":"#a16207",
+  "Self-expression":"#0e7490",
+  "Other/Unknown":"#78716c"
+};
+const svg = document.getElementById("chart");
+  const W=1400,H=430, L=48, R=70, T=16, B=42;
+const x = i => L + i*(W-L-R)/(months.length-1);
+const y = v => T + (36-v)/36*(H-T-B);
+let html = "";
+for (let v=0; v<=36; v+=6) {
+  html += `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#ece6dc"/>`;
+  html += `<text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="#6b645a" font-family="sans-serif">${v}%</text>`;
+}
+months.forEach((m,i) => {
+  if (i%3===0 || i===months.length-1) html += `<text x="${x(i)}" y="${H-14}" text-anchor="middle" font-size="11" fill="#6b645a" font-family="sans-serif">${m.slice(2)}</text>`;
+});
+for (const [name, vals] of Object.entries(series)) {
+  const d = vals.map((v,i)=>`${i?"L":"M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+  const thick = (name==="Practical Guidance"||name==="Writing") ? 3.2 : 1.8;
+  html += `<path d="${d}" fill="none" stroke="${colors[name]}" stroke-width="${thick}"/>`;
+}
+// end labels for the two main lines
+svg.innerHTML = html;
+document.getElementById("legend").innerHTML = Object.keys(series).map(n => `<span><i class="sw" style="background:${colors[n]}"></i>${n}</span>`).join("");
+</script>
+</body>
+</html>
